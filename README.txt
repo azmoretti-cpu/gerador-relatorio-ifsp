@@ -1,8 +1,11 @@
-# Gerador de Relatório de Atividades, Termo de Realização e Avaliação do Estágio
+# Gerador de Relatório IFSP - Versão 2
 
-Arquivos:
-- index.html
-- style.css
-- script.js
-
-Abra o index.html no navegador, preencha os campos e clique em Gerar documento.
+Ajustes incluídos:
+- formulário em abas;
+- curso pré-preenchido;
+- ramo de atividade pré-preenchido como Educação;
+- responsável pelo setor de estágio pré-preenchido;
+- professora responsável pelos estágios pré-preenchida;
+- campo área/tipo de estágio;
+- relato sintético automático por tipo de estágio;
+- melhorias visuais no documento.

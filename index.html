@@ -16,11 +16,24 @@
   <aside class="formulario">
     <h2>Preenchimento</h2>
     <p class="aviso">Campos com * são obrigatórios.</p>
+    <nav class="abas">
+      <button type="button" class="aba ativa" onclick="abrirAba(event, 'aba-aluno')">Aluno(a)</button>
+      <button type="button" class="aba" onclick="abrirAba(event, 'aba-estagio')">Estágio</button>
+      <button type="button" class="aba" onclick="abrirAba(event, 'aba-escola')">Escola</button>
+      <button type="button" class="aba" onclick="abrirAba(event, 'aba-orientador')">Orientador(a)</button>
+      <button type="button" class="aba" onclick="abrirAba(event, 'aba-plano')">Plano</button>
+      <button type="button" class="aba" onclick="abrirAba(event, 'aba-horas')">Horas</button>
+      <button type="button" class="aba" onclick="abrirAba(event, 'aba-relatorio')">Relatório</button>
+      <button type="button" class="aba" onclick="abrirAba(event, 'aba-avaliacao-supervisor')">Supervisor(a)</button>
+      <button type="button" class="aba" onclick="abrirAba(event, 'aba-avaliacao-orientador')">Orientador(a)</button>
+      <button type="button" class="aba" onclick="abrirAba(event, 'aba-assinaturas')">Assinaturas</button>
+    </nav>
 
-    <fieldset>
+
+    <fieldset id="aba-aluno" class="conteudo-aba ativo">
       <legend>Identificação do(a) aluno(a)</legend>
       <label>Nome *</label><input id="nomeAluno" required>
-      <label>Curso *</label><input id="curso" required placeholder="Licenciatura em Pedagogia">
+      <label>Curso *</label><input id="curso" required value="Licenciatura em Pedagogia">
       <label>Período/Semestre *</label>
       <select id="periodoSemestre" required>
         <option value="">Selecione</option>
@@ -35,9 +48,25 @@
       <label>Especificação, se sim</label><input id="deficienciaDescricao">
     </fieldset>
 
-    <fieldset>
+    <fieldset id="aba-estagio" class="conteudo-aba">
       <legend>Dados do estágio</legend>
       <label>Tipo *</label><select id="tipoEstagio" required><option value="">Selecione</option><option>Obrigatório</option><option>Não Obrigatório</option></select>
+      <label>Área/tipo de estágio *</label>
+      <select id="areaEstagio" required>
+        <option value="">Selecione</option>
+        <option>Educação Infantil</option>
+        <option>Anos Iniciais do Ensino Fundamental</option>
+        <option>Gestão</option>
+        <option>EJA</option>
+        <option>Espaços não Escolares</option>
+        <option>NAPNE</option>
+        <option>Biblioteca</option>
+        <option>Mulheres Mil</option>
+        <option>LAPED</option>
+        <option>Laboratório de Tecnologia Assistiva</option>
+        <option>Outros</option>
+      </select>
+      <label>Outro tipo de estágio, se necessário</label><input id="areaEstagioOutro">
       <label>Início do estágio *</label><input id="inicioEstagio" required data-mask="data" placeholder="dd/mm/aaaa" maxlength="10">
       <label>Término do estágio *</label><input id="terminoEstagio" required data-mask="data" placeholder="dd/mm/aaaa" maxlength="10">
       <label>Horário do estágio *</label><select id="horarioEstagio" required><option value="">Selecione</option><option>matutino</option><option>vespertino</option><option>integral</option><option>noturno</option></select>
@@ -56,11 +85,11 @@
       <label>Outro motivo</label><input id="motivoOutro">
     </fieldset>
 
-    <fieldset>
+    <fieldset id="aba-escola" class="conteudo-aba">
       <legend>Dados da empresa / escola</legend>
       <label>Razão Social / Escola *</label><input id="razaoSocial" required>
       <label>CNPJ</label><input id="cnpj" data-mask="cnpj" placeholder="00.000.000/0000-00" maxlength="18">
-      <label>Ramo de atividade</label><input id="ramoAtividade">
+      <label>Ramo de atividade</label><input id="ramoAtividade" value="Educação">
       <label>CPF, se autônomo</label><input id="cpfAutonomo" data-mask="cpf" placeholder="000.000.000-00" maxlength="14">
       <label>Telefone *</label><input id="telefoneEmpresa" required data-mask="telefone">
       <label>Endereço *</label><input id="endereco" required>
@@ -79,16 +108,17 @@
       <label>E-mail do Supervisor 2</label><input id="emailSupervisor2" type="email">
     </fieldset>
 
-    <fieldset>
+    <fieldset id="aba-orientador" class="conteudo-aba">
       <legend>Professor(a) orientador(a)</legend>
       <label>Nome *</label><input id="orientadorNome" required>
       <label>E-mail *</label><input id="orientadorEmail" type="email" required>
     </fieldset>
 
-    <fieldset>
+    <fieldset id="aba-plano" class="conteudo-aba">
       <legend>Plano de atividades</legend>
       <label>Carga horária *</label><input id="cargaHorariaPlano" required placeholder="100 horas">
       <label>Relato sintético das atividades planejadas que foram realizadas *</label><textarea id="relatoSintetico" required rows="6"></textarea>
+      <button type="button" class="botao-secundario" onclick="preencherRelatoPorArea()">Preencher relato pelo tipo de estágio</button>
       <label>Realizada? *</label><select id="realizada" required><option value="">Selecione</option><option>Sim</option><option>Não</option></select>
       <label>Motivo da não realização</label>
       <select id="motivoNaoRealizacao"><option value="">Selecione, se necessário</option><option>1 – Tempo insuficiente</option><option>2 – Conhecimento insuficiente</option><option>3 – Mudança no Plano de Atividades</option><option>4 – Substituição por outra atividade</option><option>Outro</option></select>
@@ -97,7 +127,7 @@
       <label>Atividade não prevista — justificativa</label><textarea id="atividadeNaoPrevistaJustificativa" rows="4"></textarea>
     </fieldset>
 
-    <fieldset>
+    <fieldset id="aba-horas" class="conteudo-aba">
       <legend>Contabilização das atividades</legend>
       <label>Observação — horas *</label><input id="observacaoHoras" required placeholder="40 horas">
       <label>Observação — mínimo</label><input id="observacaoMinimo">
@@ -111,7 +141,7 @@
       <label>Total *</label><input id="totalAtividades" required placeholder="110 horas">
     </fieldset>
 
-    <fieldset>
+    <fieldset id="aba-relatorio" class="conteudo-aba">
       <legend>Relatório de atividades</legend>
       <label>Tipo do relatório *</label><select id="tipoRelatorio" required><option value="">Selecione</option><option>Parcial/Semestral</option><option>Final</option></select>
       <label>Atividades em ordem cronológica *</label><textarea id="atividadesCronologicas" required rows="8"></textarea>
@@ -119,7 +149,7 @@
       <label>Principal atividade relacionada ao curso *</label><textarea id="principalAtividade" required rows="6"></textarea>
     </fieldset>
 
-    <fieldset>
+    <fieldset id="aba-avaliacao-supervisor" class="conteudo-aba">
       <legend>Avaliação do(a) supervisor(a)</legend>
       <label>Parecer do(a) supervisor(a)</label><textarea id="parecerSupervisor" rows="5"></textarea>
       <label>Avaliação de desempenho</label><select id="desempenhoSupervisor"><option value="">Selecione</option><option>Excelente</option><option>Muito Bom</option><option>Bom</option><option>Regular</option><option>Insuficiente</option></select>
@@ -128,7 +158,7 @@
       <label>Aprovação do relatório</label><select id="aprovacaoSupervisor"><option value="">Selecione</option><option>APROVADO</option><option>REPROVADO</option></select>
     </fieldset>
 
-    <fieldset>
+    <fieldset id="aba-avaliacao-orientador" class="conteudo-aba">
       <legend>Parecer do(a) professor(a) orientador(a)</legend>
       <label>Parecer</label><textarea id="parecerOrientador" rows="5"></textarea>
       <label>Avaliação de desempenho</label><select id="desempenhoOrientador"><option value="">Selecione</option><option>Excelente</option><option>Muito Bom</option><option>Bom</option><option>Regular</option><option>Insuficiente</option></select>
@@ -137,9 +167,9 @@
       <label>Aprovação do estágio</label><select id="aprovacaoEstagio"><option value="">Selecione</option><option>APROVADO</option><option>REPROVADO</option><option>Não se aplica (relatório parcial)</option></select>
     </fieldset>
 
-    <fieldset>
+    <fieldset id="aba-assinaturas" class="conteudo-aba">
       <legend>Assinaturas</legend>
-      <label>Responsável pelo setor de Estágio no campus *</label><input id="responsavelSetor" required>
+      <label>Responsável pelo setor de Estágio no campus *</label><input id="responsavelSetor" required value="Andressa Rodrigues">
       <label>Professor(a) do Curso responsável pelos estágios</label><input id="professorResponsavelEstagios" value="Andrezza Campos Moretti">
     </fieldset>
 
@@ -169,6 +199,7 @@
 
     <h3>DADOS DO ESTÁGIO</h3>
     <p><strong>Tipo:</strong> <span data-out="tipoEstagio">[preencher]</span></p>
+    <p><strong>Área/tipo de estágio:</strong> <span data-out="areaEstagioFinal">[preencher]</span></p>
     <p><strong>Início do Estágio:</strong> <span data-out="inicioEstagio">[dd/mm/aaaa]</span></p>
     <p><strong>Término do Estágio:</strong> <span data-out="terminoEstagio">[dd/mm/aaaa]</span></p>
     <p><strong>Horário do Estágio:</strong> <span data-out="horarioEstagio">[preencher]</span></p>
