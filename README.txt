@@ -1,11 +1,14 @@
-# Gerador de Relatório IFSP - Versão 2
+# Gerador de Relatório de Atividades — IFSP Sorocaba
 
-Ajustes incluídos:
-- formulário em abas;
-- curso pré-preenchido;
-- ramo de atividade pré-preenchido como Educação;
-- responsável pelo setor de estágio pré-preenchido;
-- professora responsável pelos estágios pré-preenchida;
-- campo área/tipo de estágio;
-- relato sintético automático por tipo de estágio;
-- melhorias visuais no documento.
+Versão ajustada conforme novo modelo:
+- Cabeçalho centralizado;
+- Cor verde institucional;
+- Campos compactos, em linhas;
+- Um único supervisor;
+- Sem campos de avaliação do supervisor/orientador;
+- Assinaturas apenas de estudante, supervisor(a) e professor(a) orientador(a).
+
+Arquivos:
+- index.html
+- style.css
+- script.js
